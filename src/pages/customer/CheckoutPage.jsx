@@ -293,6 +293,7 @@ function CheckoutPage() {
         ? `/orders/${user.userId}/${selectedAddressId}?couponCode=${encodeURIComponent(appliedCoupon.code)}`
         : `/orders/${user.userId}/${selectedAddressId}`;
       const orderResponse = await api.post(orderUrl);
+      const createdOrder = orderResponse.data;
 
       // Step 2: Process Payment & auto-confirm the order
       const paymentResponse = await api.post("/payments", {
