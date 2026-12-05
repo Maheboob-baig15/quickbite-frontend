@@ -116,6 +116,8 @@ function CheckoutPage() {
   const deliveryFee = 0;
   const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
   const total = Math.max(0, Math.round((subtotal + deliveryFee - discountAmount) * 100) / 100);
+  
+  const selectedAddress = addresses.find((a) => a.id === selectedAddressId);
 
   const handleApplyCoupon = async (codeOverride) => {
     const codeToApply = (codeOverride || couponInput).trim().toUpperCase();
