@@ -11,6 +11,8 @@ import {
   ChevronDown,
   CreditCard,
   RotateCcw,
+  Star,
+  X,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -29,6 +31,56 @@ function OrdersPage() {
   const [expandedOrder, setExpandedOrder] = useState(null);
   const [orderDetailsMap, setOrderDetailsMap] = useState({});
   const [paymentMap, setPaymentMap] = useState({});
+
+  const [reviewedOrderIds, setReviewedOrderIds] = useState([]);
+  const [reviewModalOrderId, setReviewModalOrderId] = useState(null);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewSuccess, setReviewSuccess] = useState("");
+
+  useEffect(() => {
+    const fetchReviewedOrders = async () => {
+      if (!user?.userId) return;
+      try {
+        const res = await api.get("/reviews/my-orders");
+        setReviewedOrderIds(res.data || []);
+      } catch (err) {
+        console.error("Failed to fetch reviewed orders:", err);
+      }
+    };
+    fetchReviewedOrders();
+  }, [user?.userId]);
+
+  const openReviewModal = (orderId) => {
+    setReviewModalOrderId(orderId);
+    setReviewRating(5);
+    setReviewComment("");
+    setReviewError("");
+  };
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!reviewModalOrderId) return;
+    try {
+      setSubmittingReview(true);
+      setReviewError("");
+      await api.post("/reviews", {
+        orderId: reviewModalOrderId,
+        rating: reviewRating,
+        comment: reviewComment.trim(),
+      });
+      setReviewedOrderIds((prev) => [...prev, reviewModalOrderId]);
+      setReviewModalOrderId(null);
+      setReviewSuccess("Thanks! Your verified review has been published.");
+      setTimeout(() => setReviewSuccess(""), 4000);
+    } catch (err) {
+      setReviewError(err.response?.data?.message || "Failed to submit review.");
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   const fetchOrders = async (isBackground = false) => {
     if (!user?.userId) return;
@@ -338,6 +390,50 @@ function OrdersPage() {
                               </div>
                             </div>
                             <p>{formatDate(order.orderDate)}</p>
+
+                            {order.status === "DELIVERED" && (
+                              <div style={{ marginTop: "8px" }}>
+                                {reviewedOrderIds.includes(order.orderId) ? (
+                                  <span
+                                    style={{
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: "5px",
+                                      padding: "4px 10px",
+                                      borderRadius: "999px",
+                                      background: "#ecfdf3",
+                                      color: "#15803d",
+                                      fontSize: "12px",
+                                      fontWeight: 700,
+                                    }}
+                                  >
+                                    <CheckCircle2 size={14} />
+                                    Reviewed
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => openReviewModal(order.orderId)}
+                                    style={{
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: "6px",
+                                      padding: "6px 12px",
+                                      borderRadius: "8px",
+                                      background: "#fff1ec",
+                                      border: "1px solid #ffd5c8",
+                                      color: "#ff5a36",
+                                      fontSize: "12px",
+                                      fontWeight: 700,
+                                      cursor: "pointer",
+                                    }}
+                                  >
+                                    <Star size={14} fill="currentColor" />
+                                    Rate & Review
+                                  </button>
+                                )}
+                              </div>
+                            )}
                           </div>
 
                           <div className="order-history-price">
@@ -415,6 +511,155 @@ function OrdersPage() {
           </>
         )}
       </div>
+
+      {reviewSuccess && (
+        <div
+          style={{
+            position: "fixed",
+            bottom: "24px",
+            right: "24px",
+            background: "#15803d",
+            color: "#ffffff",
+            padding: "12px 18px",
+            borderRadius: "12px",
+            fontWeight: 700,
+            fontSize: "14px",
+            boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
+            zIndex: 1100,
+          }}
+        >
+          {reviewSuccess}
+        </div>
+      )}
+
+      {reviewModalOrderId && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.55)",
+            display: "grid",
+            placeItems: "center",
+            zIndex: 1200,
+            padding: "16px",
+          }}
+        >
+          <div
+            style={{
+              background: "#ffffff",
+              borderRadius: "20px",
+              padding: "24px",
+              width: "100%",
+              maxWidth: "430px",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "14px",
+              }}
+            >
+              <div>
+                <h2 style={{ margin: 0, fontSize: "20px", color: "#202b3b" }}>
+                  Rate Order #QB-{reviewModalOrderId}
+                </h2>
+                <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#64748b" }}>
+                  Share your experience to help other foodies.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewModalOrderId(null)}
+                style={{ background: "transparent", color: "#64748b", cursor: "pointer" }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleSubmitReview}
+              style={{ display: "flex", flexDirection: "column", gap: "16px" }}
+            >
+              <div style={{ display: "flex", gap: "8px", justifyContent: "center", padding: "8px 0" }}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    type="button"
+                    key={star}
+                    onClick={() => setReviewRating(star)}
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: "4px",
+                      color: star <= reviewRating ? "#f59e0b" : "#cbd5e1",
+                    }}
+                    aria-label={`Rate ${star} stars`}
+                  >
+                    <Star
+                      size={32}
+                      fill={star <= reviewRating ? "#f59e0b" : "none"}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Write a review (optional)
+                </label>
+                <textarea
+                  rows="3"
+                  placeholder="How was the taste, packaging, and delivery?"
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  style={{
+                    width: "100%",
+                    padding: "11px 14px",
+                    borderRadius: "10px",
+                    border: "1px solid #dce1e7",
+                    fontSize: "14px",
+                    resize: "vertical",
+                  }}
+                />
+              </div>
+
+              {reviewError && (
+                <p style={{ margin: 0, color: "#dc2626", fontSize: "13px", fontWeight: 600 }}>
+                  {reviewError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submittingReview}
+                style={{
+                  height: "46px",
+                  borderRadius: "12px",
+                  background: "#ff5a36",
+                  color: "#ffffff",
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  cursor: "pointer",
+                }}
+              >
+                {submittingReview ? "Submitting..." : "Submit Verified Review"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

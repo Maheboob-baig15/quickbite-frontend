@@ -27,6 +27,7 @@ function RestaurantPage() {
 
   const [restaurant, setRestaurant] = useState(null);
   const [foods, setFoods] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [vegOnly, setVegOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -36,12 +37,14 @@ function RestaurantPage() {
       try {
         setLoading(true);
         setError("");
-        const [restaurantResponse, foodsResponse] = await Promise.all([
+        const [restaurantResponse, foodsResponse, reviewsResponse] = await Promise.all([
           api.get(`/restaurants/${id}`),
           api.get(`/foods/restaurant/${id}`),
+          api.get(`/reviews/restaurant/${id}`).catch(() => ({ data: [] })),
         ]);
         setRestaurant(restaurantResponse.data);
         setFoods(foodsResponse.data || []);
+        setReviews(reviewsResponse.data || []);
       } catch (err) {
         console.error("Failed to load restaurant:", err);
         setError("Unable to load restaurant details.");
@@ -299,6 +302,111 @@ function RestaurantPage() {
             )}
           </div>
         </section>
+
+        <section style={{ marginTop: "40px" }}>
+          <div style={{ marginBottom: "18px" }}>
+            <p className="menu-label">VERIFIED FEEDBACK</p>
+            <h2 style={{ margin: "4px 0", color: "#202b3b" }}>
+              Customer Reviews ({reviews.length})
+            </h2>
+            <p style={{ margin: 0, color: "#64748b", fontSize: "14px" }}>
+              Ratings from verified QuickBite orders.
+            </p>
+          </div>
+
+          {reviews.length === 0 ? (
+            <div
+              style={{
+                background: "#ffffff",
+                border: "1px solid #edf0f3",
+                borderRadius: "16px",
+                padding: "24px",
+                color: "#64748b",
+                fontSize: "14px",
+              }}
+            >
+              No customer reviews yet. Order from {restaurant.name} and be the first to rate it!
+            </div>
+          ) : (
+            <div style={{ display: "grid", gap: "14px" }}>
+              {reviews.map((rev) => (
+                <div
+                  key={rev.id}
+                  style={{
+                    background: "#ffffff",
+                    border: "1px solid #edf0f3",
+                    borderRadius: "16px",
+                    padding: "18px 20px",
+                    boxShadow: "0 4px 14px rgba(15, 23, 42, 0.04)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "12px",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    <div>
+                      <strong style={{ color: "#202b3b", fontSize: "15px" }}>
+                        {rev.userName}
+                      </strong>
+                      <span
+                        style={{
+                          marginLeft: "8px",
+                          fontSize: "11px",
+                          fontWeight: 700,
+                          padding: "2px 8px",
+                          borderRadius: "999px",
+                          background: "#ecfdf3",
+                          color: "#15803d",
+                        }}
+                      >
+                        Verified Order
+                      </span>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        padding: "4px 10px",
+                        borderRadius: "8px",
+                        background: "#fff7ed",
+                        color: "#d97706",
+                        fontWeight: 700,
+                        fontSize: "13px",
+                      }}
+                    >
+                      <Star size={14} fill="#f59e0b" color="#f59e0b" />
+                      {rev.rating}.0
+                    </div>
+                  </div>
+
+                  {rev.comment && (
+                    <p style={{ margin: "0 0 8px", color: "#334155", fontSize: "14px", lineHeight: 1.5 }}>
+                      {rev.comment}
+                    </p>
+                  )}
+
+                  <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                    {rev.createdAt
+                      ? new Date(rev.createdAt).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })
+                      : ""}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
       </div>
 
       {totalItems > 0 && (
