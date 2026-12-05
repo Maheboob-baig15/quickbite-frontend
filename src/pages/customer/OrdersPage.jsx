@@ -101,6 +101,12 @@ function OrdersPage() {
     return () => clearInterval(timer);
   }, [user?.userId]);
 
+  useEffect(() => {
+  const handleLiveUpdate = () => fetchOrders(true);
+  window.addEventListener("quickbite:order-update", handleLiveUpdate);
+  return () => window.removeEventListener("quickbite:order-update", handleLiveUpdate);
+}, [user?.userId]);
+
   const formatDate = (dateString) => {
     if (!dateString) return "";
     return new Date(dateString).toLocaleString("en-IN", {

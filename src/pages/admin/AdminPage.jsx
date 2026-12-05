@@ -183,6 +183,12 @@ const loadRestaurants = async () => {
   }, [mode]);
 
   useEffect(() => {
+  const handleLiveUpdate = () => loadOrders();
+  window.addEventListener("quickbite:order-update", handleLiveUpdate);
+  return () => window.removeEventListener("quickbite:order-update", handleLiveUpdate);
+}, []);
+
+  useEffect(() => {
     if (selectedRestaurantId) {
       loadFoods(selectedRestaurantId);
     }

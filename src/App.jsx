@@ -4,6 +4,8 @@ import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 import RoleProtectedRoute from "./pages/auth/RoleProtectedRoute";
 import { Routes, Route, useLocation } from "react-router-dom";
 
+import LiveOrderToast from "./components/common/LiveOrderToast";
+
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./pages/customer/HomePage";
 import LoginPage from "./pages/auth/LoginPage";
@@ -29,6 +31,7 @@ function App() {
   return (
     <>
       {showNavbar && <Navbar />}
+      <LiveOrderToast />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
