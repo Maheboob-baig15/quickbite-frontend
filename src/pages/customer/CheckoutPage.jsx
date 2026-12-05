@@ -11,6 +11,7 @@ import {
   Check,
   ShieldCheck,
   X,
+  Tag,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -62,6 +63,27 @@ function CheckoutPage() {
   const [placingOrder, setPlacingOrder] = useState(false);
 
   /* =========================
+     PROMO COUPON STATE
+  ========================= */
+  const [availableCoupons, setAvailableCoupons] = useState([]);
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponError, setCouponError] = useState("");
+  const [applyingCoupon, setApplyingCoupon] = useState(false);
+
+  useEffect(() => {
+    const loadCoupons = async () => {
+      try {
+        const res = await api.get("/coupons/active");
+        setAvailableCoupons(res.data || []);
+      } catch (err) {
+        console.error("Failed to fetch active coupons:", err);
+      }
+    };
+    loadCoupons();
+  }, []);
+
+  /* =========================
      LOAD SAVED ADDRESSES
   ========================= */
   const loadAddresses = async () => {
@@ -87,14 +109,43 @@ function CheckoutPage() {
     loadAddresses();
   }, [user?.userId]);
 
-  /* =========================
+/* =========================
      PRICE CALCULATION
   ========================= */
   const subtotal = totalAmount;
   const deliveryFee = 0;
-  const total = subtotal + deliveryFee;
+  const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
+  const total = Math.max(0, Math.round((subtotal + deliveryFee - discountAmount) * 100) / 100);
 
-  const selectedAddress = addresses.find((a) => a.id === selectedAddressId);
+  const handleApplyCoupon = async (codeOverride) => {
+    const codeToApply = (codeOverride || couponInput).trim().toUpperCase();
+    if (!codeToApply) {
+      setCouponError("Please enter a promo code.");
+      return;
+    }
+
+    try {
+      setApplyingCoupon(true);
+      setCouponError("");
+      const res = await api.post("/coupons/validate", {
+        code: codeToApply,
+        orderAmount: subtotal,
+      });
+      setAppliedCoupon(res.data);
+      setCouponInput(codeToApply);
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponError(err.response?.data?.message || "Invalid promo code.");
+    } finally {
+      setApplyingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    setCouponError("");
+  };
 
   /* =========================
      INPUT FORMATTERS
@@ -236,10 +287,10 @@ function CheckoutPage() {
       setPlacingOrder(true);
 
       // Step 1: Create the Order in MySQL (also clears DB cart)
-      const orderResponse = await api.post(
-        `/orders/${user.userId}/${selectedAddressId}`
-      );
-      const createdOrder = orderResponse.data;
+      const orderUrl = appliedCoupon
+        ? `/orders/${user.userId}/${selectedAddressId}?couponCode=${encodeURIComponent(appliedCoupon.code)}`
+        : `/orders/${user.userId}/${selectedAddressId}`;
+      const orderResponse = await api.post(orderUrl);
 
       // Step 2: Process Payment & auto-confirm the order
       const paymentResponse = await api.post("/payments", {
@@ -786,6 +837,140 @@ function CheckoutPage() {
 
             <div className="summary-divider" />
 
+
+           {/* PROMO CODE BOX */}
+            <div
+              style={{
+                background: "#fff8f6",
+                border: "1px dashed #ffb4a2",
+                borderRadius: "14px",
+                padding: "14px",
+                marginBottom: "16px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  color: "#202b3b",
+                  marginBottom: "10px",
+                }}
+              >
+                <Tag size={15} color="#ff5a36" />
+                <span>Apply Promo Code</span>
+              </div>
+
+              {appliedCoupon ? (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    background: "#ecfdf3",
+                    border: "1px solid #bbf7d0",
+                    borderRadius: "10px",
+                    padding: "10px 12px",
+                  }}
+                >
+                  <div>
+                    <strong style={{ color: "#15803d", fontSize: "14px" }}>
+                      {appliedCoupon.code} applied!
+                    </strong>
+                    <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#166534" }}>
+                      You saved Rs. {appliedCoupon.discountAmount}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRemoveCoupon}
+                    style={{
+                      background: "transparent",
+                      color: "#dc2626",
+                      fontWeight: 700,
+                      fontSize: "12px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <input
+                      type="text"
+                      placeholder="Enter code (e.g. WELCOME50)"
+                      value={couponInput}
+                      onChange={(e) => {
+                        setCouponInput(e.target.value.toUpperCase());
+                        setCouponError("");
+                      }}
+                      style={{
+                        flex: 1,
+                        padding: "9px 12px",
+                        borderRadius: "10px",
+                        border: "1px solid #dce1e7",
+                        fontSize: "13px",
+                        textTransform: "uppercase",
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleApplyCoupon()}
+                      disabled={applyingCoupon}
+                      style={{
+                        padding: "0 14px",
+                        borderRadius: "10px",
+                        background: "#ff5a36",
+                        color: "#ffffff",
+                        fontWeight: 700,
+                        fontSize: "13px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {applyingCoupon ? "..." : "Apply"}
+                    </button>
+                  </div>
+
+                  {couponError && (
+                    <p style={{ margin: "8px 0 0", fontSize: "12px", color: "#dc2626", fontWeight: 600 }}>
+                      {couponError}
+                    </p>
+                  )}
+
+                  {availableCoupons.length > 0 && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "10px" }}>
+                      {availableCoupons.map((c) => (
+                        <button
+                          type="button"
+                          key={c.id}
+                          onClick={() => handleApplyCoupon(c.code)}
+                          title={c.description}
+                          style={{
+                            padding: "5px 9px",
+                            borderRadius: "8px",
+                            border: "1px solid #ffd5c8",
+                            background: "#ffffff",
+                            color: "#ff5a36",
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            cursor: "pointer",
+                          }}
+                        >
+                          {c.code}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+
+
             <div className="summary-row">
               <span>Subtotal</span>
               <strong>Rs. {subtotal}</strong>
@@ -795,6 +980,14 @@ function CheckoutPage() {
               <span>Delivery fee</span>
               <strong>FREE</strong>
             </div>
+
+           {discountAmount > 0 && (
+              <div className="summary-row" style={{ color: "#15803d" }}>
+                <span>Promo Discount ({appliedCoupon.code})</span>
+                <strong>- Rs. {discountAmount}</strong>
+              </div>
+            )}
+
 
             <div className="summary-divider" />
 

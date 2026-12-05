@@ -5,6 +5,7 @@ import {
   UtensilsCrossed,
   Trash2,
   RefreshCw,
+  Tag,
 } from "lucide-react";
 import api from "../../services/api";
 import "./AdminPage.css";
@@ -42,6 +43,80 @@ function AdminPage({ mode = "admin" }) {
     veg: true,
     imageUrl: "",
   });
+
+
+  const [coupons, setCoupons] = useState([]);
+  const [couponForm, setCouponForm] = useState({
+    code: "",
+    description: "",
+    discountType: "FLAT",
+    discountValue: "",
+    minOrderAmount: "199",
+    maxDiscountAmount: "",
+    expiryDate: "2026-12-31",
+  });
+
+  const loadCoupons = async () => {
+    if (isPartner) return;
+    try {
+      const res = await api.get("/coupons");
+      setCoupons(res.data || []);
+    } catch (err) {
+      console.error("Failed to load coupons:", err);
+    }
+  };
+
+  const handleCreateCoupon = async (e) => {
+    e.preventDefault();
+    try {
+      await api.post("/coupons", {
+        code: couponForm.code.trim().toUpperCase(),
+        description: couponForm.description.trim(),
+        discountType: couponForm.discountType,
+        discountValue: Number(couponForm.discountValue),
+        minOrderAmount: Number(couponForm.minOrderAmount) || 0,
+        maxDiscountAmount: couponForm.maxDiscountAmount
+          ? Number(couponForm.maxDiscountAmount)
+          : null,
+        expiryDate: couponForm.expiryDate || null,
+      });
+      showMessage("success", `Promo code ${couponForm.code.toUpperCase()} created!`);
+      setCouponForm({
+        code: "",
+        description: "",
+        discountType: "FLAT",
+        discountValue: "",
+        minOrderAmount: "199",
+        maxDiscountAmount: "",
+        expiryDate: "2026-12-31",
+      });
+      await loadCoupons();
+    } catch (err) {
+      showMessage("error", err.response?.data?.message || "Failed to create coupon.");
+    }
+  };
+
+  const handleToggleCoupon = async (id) => {
+    try {
+      await api.patch(`/coupons/${id}/toggle`);
+      await loadCoupons();
+    } catch (err) {
+      showMessage("error", "Failed to toggle coupon.");
+    }
+  };
+
+  const handleDeleteCoupon = async (id) => {
+    try {
+      await api.delete(`/coupons/${id}`);
+      showMessage("success", "Coupon deleted.");
+      await loadCoupons();
+    } catch (err) {
+      showMessage("error", "Failed to delete coupon.");
+    }
+  };
+
+
+
 
   const showMessage = (type, text) => {
     setMessage({ type, text });
@@ -104,6 +179,7 @@ const loadRestaurants = async () => {
   useEffect(() => {
     loadOrders();
     loadRestaurants();
+    loadCoupons();
   }, [mode]);
 
   useEffect(() => {
@@ -301,6 +377,19 @@ const loadRestaurants = async () => {
               <UtensilsCrossed size={17} />
               Menu Items
             </button>
+
+            {!isPartner && (
+              <button
+                type="button"
+                className={`admin-tab ${activeTab === "coupons" ? "active" : ""}`}
+                onClick={() => setActiveTab("coupons")}
+              >
+                <Tag size={17} />
+                Coupons ({coupons.length})
+              </button>
+            )}
+
+
           </div>
         </div>
 
@@ -751,6 +840,162 @@ const loadRestaurants = async () => {
             </div>
           </div>
         )}
+
+
+        {/* =========================
+            TAB 4: PROMO COUPONS (ADMIN ONLY)
+        ========================= */}
+        {!isPartner && activeTab === "coupons" && (
+          <div className="admin-grid">
+            <div className="admin-card">
+              <h2>Create Promo Code</h2>
+              <form className="admin-form" onSubmit={handleCreateCoupon}>
+                <div className="admin-field">
+                  <label>Coupon Code</label>
+                  <input
+                    type="text"
+                    placeholder="e.g., SAVE100"
+                    value={couponForm.code}
+                    onChange={(e) =>
+                      setCouponForm({ ...couponForm, code: e.target.value.toUpperCase() })
+                    }
+                    required
+                  />
+                </div>
+
+                <div className="admin-field">
+                  <label>Description</label>
+                  <input
+                    type="text"
+                    placeholder="e.g., Flat Rs. 100 off above Rs. 499"
+                    value={couponForm.description}
+                    onChange={(e) =>
+                      setCouponForm({ ...couponForm, description: e.target.value })
+                    }
+                  />
+                </div>
+
+                <div className="admin-row">
+                  <div className="admin-field">
+                    <label>Discount Type</label>
+                    <select
+                      value={couponForm.discountType}
+                      onChange={(e) =>
+                        setCouponForm({ ...couponForm, discountType: e.target.value })
+                      }
+                    >
+                      <option value="FLAT">Flat (Rs.)</option>
+                      <option value="PERCENTAGE">Percentage (%)</option>
+                    </select>
+                  </div>
+                  <div className="admin-field">
+                    <label>Value ({couponForm.discountType === "PERCENTAGE" ? "%" : "Rs."})</label>
+                    <input
+                      type="number"
+                      min="1"
+                      placeholder="50"
+                      value={couponForm.discountValue}
+                      onChange={(e) =>
+                        setCouponForm({ ...couponForm, discountValue: e.target.value })
+                      }
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="admin-row">
+                  <div className="admin-field">
+                    <label>Min Order (Rs.)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={couponForm.minOrderAmount}
+                      onChange={(e) =>
+                        setCouponForm({ ...couponForm, minOrderAmount: e.target.value })
+                      }
+                    />
+                  </div>
+                  <div className="admin-field">
+                    <label>Max Discount Cap (Optional)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="120"
+                      value={couponForm.maxDiscountAmount}
+                      onChange={(e) =>
+                        setCouponForm({ ...couponForm, maxDiscountAmount: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="admin-field">
+                  <label>Expiry Date</label>
+                  <input
+                    type="date"
+                    value={couponForm.expiryDate}
+                    onChange={(e) =>
+                      setCouponForm({ ...couponForm, expiryDate: e.target.value })
+                    }
+                  />
+                </div>
+
+                <button type="submit" className="admin-submit">
+                  Create Coupon
+                </button>
+              </form>
+            </div>
+
+            <div className="admin-card">
+              <h2>All Promo Codes</h2>
+              {coupons.length === 0 ? (
+                <p style={{ color: "#64748b" }}>No promo codes created yet.</p>
+              ) : (
+                <div className="admin-list">
+                  {coupons.map((c) => (
+                    <div className="admin-list-item" key={c.id}>
+                      <div className="admin-item-left">
+                        <div className="admin-thumb">🏷️</div>
+                        <div>
+                          <h3>
+                            {c.code} —{" "}
+                            {c.discountType === "PERCENTAGE"
+                              ? `${c.discountValue}% OFF`
+                              : `Rs. ${c.discountValue} OFF`}
+                          </h3>
+                          <p>
+                            {c.description || "Promo offer"} • Min Rs. {c.minOrderAmount || 0}
+                            {c.expiryDate ? ` • Exp: ${c.expiryDate}` : ""}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="admin-actions">
+                        <button
+                          type="button"
+                          className={`status-btn ${c.active ? "secondary" : "danger"}`}
+                          onClick={() => handleToggleCoupon(c.id)}
+                        >
+                          {c.active ? "Active" : "Paused"}
+                        </button>
+                        <button
+                          type="button"
+                          className="status-btn danger"
+                          onClick={() => handleDeleteCoupon(c.id)}
+                          title="Delete coupon"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+
       </div>
     </div>
   );
