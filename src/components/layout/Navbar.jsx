@@ -11,10 +11,12 @@ function Navbar() {
   const { user } = useAuth();
   const { totalItems } = useCart();
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="navbar">
       <div className="nav-container">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={closeMenu}>
           <div className="brand-icon">
             <ShoppingBag size={20} />
           </div>
@@ -23,7 +25,7 @@ function Navbar() {
           </span>
         </Link>
 
-        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+        <nav className="nav-links">
           <Link to="/">Home</Link>
           <a href="/#restaurants">Restaurants</a>
           <a href="/#categories">Categories</a>
@@ -37,6 +39,7 @@ function Navbar() {
 
           <Link
             to="/cart"
+            onClick={closeMenu}
             style={{
               position: "relative",
               display: "flex",
@@ -88,14 +91,46 @@ function Navbar() {
           )}
 
           <button
+            type="button"
             className="menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {menuOpen && (
+        <div className="mobile-drawer">
+          <div className="mobile-drawer-links">
+            <Link to="/" onClick={closeMenu}>
+              Home
+            </Link>
+            <a href="/#restaurants" onClick={closeMenu}>
+              Restaurants
+            </a>
+            <a href="/#categories" onClick={closeMenu}>
+              Categories
+            </a>
+            <Link to="/addresses" onClick={closeMenu}>
+              Saved Addresses
+            </Link>
+          </div>
+
+          {!user && (
+            <div className="mobile-drawer-auth">
+              <Link to="/login" className="mobile-login-btn" onClick={closeMenu}>
+                Log in
+              </Link>
+              <Link to="/register" className="mobile-signup-btn" onClick={closeMenu}>
+                Sign up
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }
