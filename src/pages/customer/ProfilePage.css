@@ -1,0 +1,326 @@
+.profile-page {
+  min-height: calc(100vh - 80px);
+  padding: 50px 30px 80px;
+  background: #f7f4f0;
+}
+
+.profile-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+
+/* PROFILE HEADER */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  padding: 38px;
+
+  border-radius: 24px;
+
+  background: #202b3b;
+  color: white;
+
+  box-shadow:
+    0 20px 50px rgba(31, 41, 55, 0.12);
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 24px;
+
+  background: #ff5a36;
+
+  color: white;
+
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.profile-header-info {
+  flex: 1;
+}
+
+.profile-label {
+  margin: 0 0 8px;
+
+  color: #ff7a59;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+.profile-header h1 {
+  margin: 0 0 8px;
+
+  font-size: 32px;
+}
+
+.profile-header-info > p:last-child {
+  margin: 0;
+
+  color: #b9c1cc;
+}
+
+.edit-profile-btn {
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.edit-profile-btn:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255, 255, 255, 0.14);
+}
+
+
+/* PROFILE SECTIONS */
+
+.profile-section {
+  margin-top: 30px;
+
+  padding: 35px;
+
+  border-radius: 22px;
+
+  background: white;
+
+  box-shadow:
+    0 10px 35px rgba(31, 41, 55, 0.05);
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+
+  color: #202b3b;
+
+  font-size: 23px;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #7a8491;
+}
+
+
+/* DETAILS GRID */
+
+.profile-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 18px;
+}
+
+.profile-detail-card {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  border: 1px solid #edf0f3;
+  border-radius: 16px;
+
+  transition: 0.2s ease;
+}
+
+.profile-detail-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #ffd4ca;
+
+  box-shadow:
+    0 10px 25px rgba(31, 41, 55, 0.05);
+}
+
+.detail-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  color: #ff5a36;
+
+  background: #fff1ed;
+}
+
+.profile-detail-card div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.profile-detail-card span {
+  color: #8b95a3;
+
+  font-size: 13px;
+}
+
+.profile-detail-card strong {
+  color: #202b3b;
+
+  font-size: 15px;
+}
+
+
+/* SECURITY */
+
+.security-card {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  padding: 22px;
+
+  border-radius: 16px;
+
+  background: #f8fafc;
+}
+
+.security-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  color: #ff5a36;
+
+  background: #fff1ed;
+}
+
+.security-content h3 {
+  margin: 0 0 7px;
+
+  color: #202b3b;
+}
+
+.security-content p {
+  margin: 0;
+
+  color: #7a8491;
+
+  line-height: 1.6;
+}
+
+
+/* TABLET */
+
+@media (max-width: 800px) {
+
+  .profile-page {
+    padding: 30px 20px 60px;
+  }
+
+  .profile-header {
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+  }
+
+  .edit-profile-btn {
+    margin-left: 106px;
+  }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+  .profile-page {
+    padding: 20px 12px 50px;
+  }
+
+  .profile-header {
+    padding: 28px 22px;
+
+    gap: 18px;
+  }
+
+  .profile-avatar {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 20px;
+
+    font-size: 25px;
+  }
+
+  .profile-header h1 {
+    font-size: 25px;
+  }
+
+  .edit-profile-btn {
+    width: 100%;
+
+    justify-content: center;
+
+    margin-left: 0;
+  }
+
+  .profile-section {
+    padding: 25px 20px;
+  }
+
+  .security-card {
+    flex-direction: column;
+  }
+
+}

@@ -1,0 +1,181 @@
+.categories {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.section-container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+
+  margin-bottom: 45px;
+}
+
+.section-tag {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #ff5a36;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.1;
+
+  color: #1f2937;
+}
+
+.section-heading h2 span {
+  color: #ff5a36;
+}
+
+.section-heading p {
+  max-width: 550px;
+
+  margin-top: 14px;
+
+  color: #7a8494;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.view-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+
+  background: white;
+  color: #303846;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: 0.2s ease;
+}
+
+.view-all-btn:hover {
+  border-color: #ff5a36;
+  color: #ff5a36;
+  transform: translateY(-2px);
+}
+
+.category-grid {
+  display: grid;
+
+  grid-template-columns: repeat(7, 1fr);
+
+  gap: 16px;
+}
+
+.category-card {
+  padding: 24px 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border: 1px solid #f0eeee;
+  border-radius: 20px;
+
+  background: #fffaf7;
+
+  transition: all 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+
+  background: white;
+
+  border-color: rgba(255, 90, 54, 0.25);
+
+  box-shadow: 0 18px 35px rgba(31, 41, 55, 0.09);
+}
+
+.category-icon {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 16px;
+
+  border-radius: 18px;
+
+  background: #fff1ec;
+  color: #ff5a36;
+
+  transition: 0.25s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: rotate(-5deg) scale(1.08);
+
+  background: #ff5a36;
+  color: white;
+}
+
+.category-card h3 {
+  color: #303846;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+}
+
+.category-card p {
+  margin-top: 5px;
+
+  color: #9299a5;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 1050px) {
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .categories {
+    padding: 70px 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    margin-bottom: 32px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-card {
+    padding: 20px 10px;
+  }
+
+  .view-all-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,590 @@
+.register-page {
+  min-height: calc(100vh - 80px);
+  padding: 40px;
+  background: #f7f4f0;
+}
+
+
+.register-container {
+  max-width: 1250px;
+  min-height: 700px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  border-radius: 28px;
+  overflow: hidden;
+
+  background: white;
+
+  box-shadow:
+    0 20px 60px rgba(31, 41, 55, 0.1);
+}
+
+
+/* LEFT SIDE */
+
+
+.register-left {
+  padding: 60px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #202b3b;
+  color: white;
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+.register-left::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 90, 54, 0.2),
+      transparent 70%
+    );
+
+  right: -180px;
+  bottom: -180px;
+}
+
+
+.register-brand {
+  position: relative;
+  z-index: 1;
+
+  color: white;
+  text-decoration: none;
+
+  font-size: 28px;
+  font-weight: 800;
+}
+
+
+.register-brand span {
+  color: #ff5a36;
+}
+
+
+.register-content {
+  position: relative;
+  z-index: 1;
+
+  margin: auto 0;
+}
+
+
+.register-badge {
+  color: #ff6b47;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+.register-left h1 {
+  max-width: 520px;
+
+  margin: 20px 0;
+
+  font-size: 50px;
+  line-height: 1.12;
+}
+
+
+.register-left h1 span {
+  color: #ff5a36;
+}
+
+
+.register-description {
+  max-width: 480px;
+
+  color: #b9c1cc;
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+.register-benefits {
+  margin-top: 40px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+
+.benefit-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  color: #ff6b47;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+}
+
+
+.benefit-item h3 {
+  margin: 0 0 4px;
+
+  font-size: 15px;
+  color: white;
+}
+
+
+.benefit-item p {
+  margin: 0;
+
+  color: #aeb8c5;
+
+  font-size: 14px;
+}
+
+
+.register-footer-text {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 30px;
+
+  color: #7f8b9b;
+
+  font-size: 13px;
+}
+
+
+/* RIGHT SIDE */
+
+
+.register-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px;
+}
+
+
+.register-card {
+  width: 100%;
+  max-width: 430px;
+}
+
+
+.register-heading {
+  margin-bottom: 30px;
+}
+
+
+.register-heading h2 {
+  margin: 0 0 10px;
+
+  color: #202b3b;
+
+  font-size: 34px;
+}
+
+
+.register-heading p {
+  margin: 0;
+
+  color: #7a8491;
+
+  line-height: 1.6;
+}
+
+
+/* INPUTS */
+
+
+.register-input-group {
+  margin-bottom: 20px;
+}
+
+
+.register-input-group label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #303947;
+
+  font-weight: 600;
+  font-size: 14px;
+}
+
+
+.register-input-wrapper {
+  display: flex;
+  align-items: center;
+
+  height: 54px;
+
+  padding: 0 16px;
+
+  gap: 12px;
+
+  border: 1px solid #e1e5ea;
+  border-radius: 12px;
+
+  color: #8b95a3;
+
+  transition: 0.2s ease;
+}
+
+
+.register-input-wrapper:focus-within {
+  border-color: #ff5a36;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(255, 90, 54, 0.1);
+}
+
+
+.register-input-wrapper input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #202b3b;
+
+  font-size: 15px;
+}
+
+
+.register-input-wrapper input::placeholder {
+  color: #a4adb8;
+}
+
+
+.register-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  color: #7a8491;
+}
+
+
+.input-help-text {
+  margin: 8px 0 0;
+
+  color: #8b95a3;
+
+  font-size: 12px;
+}
+
+
+/* ERROR */
+
+
+.register-error {
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border-radius: 10px;
+
+  color: #d94b32;
+
+  background: #fff1ed;
+
+  font-size: 14px;
+}
+
+
+/* TERMS */
+
+
+.terms-text a {
+  color: #ff5a36;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.terms-text a:hover {
+  text-decoration: underline;
+}
+
+
+
+
+/* SUBMIT BUTTON */
+
+
+.register-submit {
+  width: 100%;
+  height: 56px;
+
+  border: none;
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  background: #ff5a36;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.register-submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 25px
+    rgba(255, 90, 54, 0.25);
+}
+
+
+.register-submit:active {
+  transform: translateY(0);
+}
+
+
+/* LOGIN LINK */
+
+
+.already-account {
+  display: flex;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 25px;
+
+  color: #7a8491;
+
+  font-size: 14px;
+}
+
+
+.already-account a {
+  color: #ff5a36;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+.already-account a:hover {
+  text-decoration: underline;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .register-page {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .register-container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .register-left {
+    min-height: auto;
+    padding: 45px;
+  }
+
+  .register-content {
+    margin: 60px 0 20px;
+  }
+
+  .register-left h1 {
+    font-size: 42px;
+  }
+
+  .register-right {
+    padding: 50px 35px;
+  }
+
+  .register-card {
+    max-width: 520px;
+  }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .register-page {
+    padding: 0;
+    background: white;
+  }
+
+  .register-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .register-left {
+    padding: 28px 22px 32px;
+  }
+
+  .register-brand {
+    font-size: 25px;
+  }
+
+  .register-content {
+    margin: 45px 0 0;
+  }
+
+  .register-badge {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .register-left h1 {
+    margin: 15px 0;
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  .register-description {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .register-benefits {
+    margin-top: 28px;
+    gap: 14px;
+  }
+
+  .benefit-item {
+    gap: 12px;
+  }
+
+  .benefit-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .benefit-item h3 {
+    font-size: 14px;
+  }
+
+  .benefit-item p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .register-footer-text {
+    display: none;
+  }
+
+  .register-right {
+    padding: 38px 22px 45px;
+  }
+
+  .register-heading {
+    margin-bottom: 28px;
+  }
+
+  .register-heading h2 {
+    font-size: 28px;
+  }
+
+  .register-heading p {
+    font-size: 14px;
+  }
+
+  .register-input-group {
+    margin-bottom: 18px;
+  }
+
+  .register-input-wrapper {
+    height: 52px;
+  }
+
+  .terms-text {
+    margin: 8px 0 20px;
+  }
+
+  .register-submit {
+    height: 54px;
+  }
+
+  .already-account {
+    margin-top: 22px;
+  }
+}
+
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .register-left {
+    padding: 25px 18px 30px;
+  }
+
+  .register-right {
+    padding: 32px 18px 40px;
+  }
+
+  .register-left h1 {
+    font-size: 30px;
+  }
+
+  .register-heading h2 {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,981 @@
+/* =========================================
+   ADDRESS PAGE
+========================================= */
+
+.address-page {
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+  background: #fffaf7;
+}
+
+.address-container {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.address-back {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 30px;
+
+  color: #596579;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.address-back:hover {
+  color: #ff5a3d;
+  transform: translateX(-3px);
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.address-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.address-badge {
+  margin: 0 0 10px;
+
+  color: #ff5a3d;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.address-page-header h1 {
+  margin: 0;
+
+  color: #26364a;
+
+  font-size: 42px;
+  line-height: 1.15;
+}
+
+.address-page-header p:not(.address-badge) {
+  margin: 10px 0 0;
+
+  color: #6d7a8d;
+
+  font-size: 16px;
+}
+
+
+/* =========================================
+   ADD ADDRESS BUTTON
+========================================= */
+
+.add-address-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: none;
+  border-radius: 14px;
+
+  padding: 15px 22px;
+
+  background: #ff5a3d;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 25px rgba(255, 90, 61, 0.22);
+
+  transition: 0.25s ease;
+}
+
+.add-address-btn:hover {
+  background: #f04c32;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 16px 30px rgba(255, 90, 61, 0.3);
+}
+
+
+/* =========================================
+   EMPTY ADDRESS
+========================================= */
+
+.empty-address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 360px;
+
+  padding: 50px 30px;
+
+  background: white;
+
+  border: 1px solid #f0e6df;
+  border-radius: 24px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 40px rgba(40, 45, 55, 0.06);
+}
+
+.empty-address-icon {
+  width: 78px;
+  height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 22px;
+
+  background: #fff0eb;
+  color: #ff5a3d;
+}
+
+.empty-address h2 {
+  margin: 0 0 10px;
+
+  color: #26364a;
+
+  font-size: 24px;
+}
+
+.empty-address p {
+  margin: 0 0 22px;
+
+  color: #6d7a8d;
+
+  font-size: 15px;
+}
+
+.empty-address button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 13px 18px;
+
+  background: #ff5a3d;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.empty-address button:hover {
+  background: #f04c32;
+}
+
+
+/* =========================================
+   ADDRESS GRID
+========================================= */
+
+.address-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(320px, 1fr)
+  );
+
+  gap: 22px;
+}
+
+
+/* =========================================
+   ADDRESS CARD
+========================================= */
+
+.address-item {
+  padding: 26px;
+
+  background: white;
+
+  border: 1px solid #eee7e3;
+  border-radius: 20px;
+
+  box-shadow: 0 12px 35px rgba(40, 45, 55, 0.06);
+
+  transition: 0.25s ease;
+}
+
+.address-item:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 18px 40px rgba(40, 45, 55, 0.1);
+}
+
+.default-address {
+  border-color: #ff9a86;
+
+  box-shadow: 0 15px 38px rgba(255, 90, 61, 0.1);
+}
+
+
+/* =========================================
+   ADDRESS CARD TOP
+========================================= */
+
+.address-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 22px;
+}
+
+.address-type {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+}
+
+.address-type-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #fff0eb;
+  color: #ff5a3d;
+}
+
+.address-type span {
+  display: block;
+
+  color: #2e3b4e;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.address-type small {
+  display: inline-block;
+
+  margin-top: 5px;
+
+  color: #ff5a3d;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   ADDRESS ACTIONS
+========================================= */
+
+.address-actions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.address-actions button {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ece6e2;
+  border-radius: 10px;
+
+  background: white;
+  color: #667085;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.address-actions button:hover {
+  border-color: #ff765f;
+
+  color: #ff5a3d;
+
+  background: #fff5f2;
+}
+
+.address-actions .delete-address:hover {
+  border-color: #ef4444;
+
+  color: #ef4444;
+
+  background: #fff1f1;
+}
+
+
+/* =========================================
+   ADDRESS DETAILS
+========================================= */
+
+.address-details h3 {
+  margin: 0 0 12px;
+
+  color: #26364a;
+
+  font-size: 20px;
+}
+
+.address-details p {
+  margin: 7px 0;
+
+  color: #6b7789;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+.address-mobile {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 15px !important;
+
+  color: #445166 !important;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   DEFAULT BUTTON
+========================================= */
+
+.set-default-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 20px;
+
+  padding: 11px;
+
+  border: 1px solid #ff725a;
+  border-radius: 10px;
+
+  background: white;
+  color: #ff5a3d;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.set-default-btn:hover {
+  background: #fff1ec;
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+   KEEP BACKGROUND BLURRED
+========================================= */
+
+.address-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(24, 32, 44, 0.55);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   ADDRESS MODAL
+========================================= */
+
+.address-modal {
+  width: min(665px, 100%);
+
+  margin: auto;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.28);
+
+  overflow: hidden;
+
+  animation: addressModalOpen 0.22s ease-out;
+}
+
+@keyframes addressModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   MODAL HEADER
+   MATCHES YOUR JSX: modal-header
+========================================= */
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 26px 32px 16px;
+}
+
+.modal-header h2 {
+  margin: 0;
+
+  color: #26364a;
+
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.modal-header p {
+  margin: 7px 0 0;
+
+  color: #6d7a8d;
+
+  font-size: 15px;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+   MATCHES YOUR JSX: close-modal
+========================================= */
+
+.close-modal {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e6e8ec;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #526071;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.close-modal:hover {
+  border-color: #ff9a86;
+
+  background: #fff1ec;
+
+  color: #ff5a3d;
+
+  transform: rotate(90deg);
+}
+
+
+/* =========================================
+   ADDRESS FORM
+   YOUR JSX FORM HAS NO CLASS,
+   SO STYLE DIRECTLY
+========================================= */
+
+.address-modal form {
+  padding: 8px 32px 26px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 8px;
+
+  color: #344054;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   ADDRESS TYPE
+========================================= */
+
+.address-type-options {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 10px;
+}
+
+.address-type-option {
+  min-width: 118px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 13px 18px;
+
+  border: 1px solid #dce1e7;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  color: #596579;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.address-type-option:hover {
+  border-color: #ff8c77;
+
+  background: #fff8f5;
+
+  color: #ff5a3d;
+}
+
+.address-type-option.active {
+  border-color: #ff6b52;
+
+  background: #fff4f0;
+
+  color: #ff5a3d;
+
+  box-shadow: 0 5px 15px rgba(255, 90, 61, 0.08);
+}
+
+
+/* =========================================
+   FORM ROW
+========================================= */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d9dfe7;
+  border-radius: 12px;
+
+  padding: 14px 15px;
+
+  outline: none;
+
+  color: #344054;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  background: #ffffff;
+
+  transition: 0.2s ease;
+}
+
+.form-group input {
+  height: 50px;
+}
+
+.form-group textarea {
+  min-height: 100px;
+
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #98a2b3;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #ff6b52;
+
+  box-shadow:
+    0 0 0 4px rgba(255, 90, 61, 0.1);
+}
+
+
+/* =========================================
+   INPUT WITH ICON
+========================================= */
+
+.form-input-icon {
+  position: relative;
+}
+
+.form-input-icon > svg {
+  position: absolute;
+
+  top: 50%;
+  left: 15px;
+
+  transform: translateY(-50%);
+
+  color: #8390a1;
+
+  pointer-events: none;
+}
+
+.form-input-icon input {
+  padding-left: 47px;
+}
+
+.textarea-icon > svg {
+  top: 17px;
+
+  transform: none;
+}
+
+.textarea-icon textarea {
+  padding-left: 47px;
+}
+
+
+/* =========================================
+   OPTIONAL TEXT
+========================================= */
+
+.optional {
+  color: #98a2b3;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   DEFAULT CHECKBOX
+========================================= */
+
+.default-checkbox {
+  display: flex !important;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 5px 0 18px !important;
+
+  color: #596579 !important;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+
+  cursor: pointer;
+}
+
+.default-checkbox input {
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+
+  accent-color: #ff5a3d;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.address-form-error {
+  margin-bottom: 16px;
+
+  padding: 12px 15px;
+
+  border-radius: 10px;
+
+  background: #fff1f1;
+
+  color: #dc2626;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   MODAL BUTTONS
+========================================= */
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 14px;
+
+  margin-top: 20px;
+}
+
+.cancel-btn,
+.save-address-btn {
+  min-width: 108px;
+
+  padding: 13px 22px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.cancel-btn {
+  border: 1px solid #d9dfe7;
+
+  background: white;
+
+  color: #596579;
+}
+
+.cancel-btn:hover {
+  background: #f8fafc;
+
+  border-color: #c9d0d9;
+}
+
+.save-address-btn {
+  border: none;
+
+  background: #ff5a3d;
+
+  color: white;
+
+  box-shadow:
+    0 10px 22px rgba(255, 90, 61, 0.22);
+}
+
+.save-address-btn:hover {
+  background: #f04c32;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 14px 28px rgba(255, 90, 61, 0.3);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .address-page {
+    padding: 30px 16px 50px;
+  }
+
+  .address-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .address-page-header h1 {
+    font-size: 34px;
+  }
+
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .address-modal-overlay {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .address-modal {
+    margin: 20px auto;
+  }
+
+  .modal-header,
+  .address-modal form {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .address-page-header h1 {
+    font-size: 30px;
+  }
+
+  .add-address-btn {
+    width: 100%;
+  }
+
+  .empty-address {
+    min-height: 320px;
+
+    padding: 40px 20px;
+  }
+
+  .address-item {
+    padding: 20px;
+  }
+
+  .address-modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-header {
+    padding: 22px 20px 14px;
+  }
+
+  .modal-header h2 {
+    font-size: 23px;
+  }
+
+  .address-modal form {
+    padding: 6px 20px 22px;
+  }
+
+  .address-type-options {
+    display: grid;
+
+    grid-template-columns: 1fr;
+  }
+
+  .address-type-option {
+    width: 100%;
+  }
+
+  .modal-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,117 @@
+import {
+  CheckCircle2,
+  ShoppingBag,
+  Clock,
+  MapPin,
+  ArrowRight,
+  ReceiptText,
+} from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import "./OrderSuccessPage.css";
+
+function OrderSuccessPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const { order, payment, address } = location.state || {};
+  const orderId = order?.orderId ? `QB-${order.orderId}` : "Recent Order";
+
+  return (
+    <div className="order-success-page">
+      <div className="order-success-container">
+        <section className="success-card">
+          <div className="success-icon">
+            <CheckCircle2 size={70} />
+          </div>
+
+          <p className="success-badge">ORDER CONFIRMED</p>
+          <h1>Your order is on its way!</h1>
+          <p className="success-description">
+            Thank you for choosing QuickBite. We have received your order
+            {payment?.paymentMethod ? ` via ${payment.paymentMethod}` : ""} and
+            the restaurant will start preparing your food shortly.
+          </p>
+
+          <div className="order-id-box">
+            <span>Order ID</span>
+            <strong>#{orderId}</strong>
+          </div>
+
+          <div className="success-info-grid">
+            <div className="success-info-card">
+              <div className="success-info-icon">
+                <Clock size={22} />
+              </div>
+              <div>
+                <span>Estimated delivery</span>
+                <strong>25-35 minutes</strong>
+              </div>
+            </div>
+
+            <div className="success-info-card">
+              <div className="success-info-icon">
+                <MapPin size={22} />
+              </div>
+              <div>
+                <span>
+                  {order?.totalAmount ? `Paid: Rs. ${order.totalAmount}` : "Delivery status"}
+                </span>
+                <strong>
+                  {address
+                    ? `${address.addressLine}, ${address.city}`
+                    : "Order confirmed"}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="order-progress">
+            <div className="progress-item active">
+              <div className="progress-circle">
+                <CheckCircle2 size={18} />
+              </div>
+              <span>Confirmed</span>
+            </div>
+            <div className="progress-line active" />
+            <div className="progress-item">
+              <div className="progress-circle">2</div>
+              <span>Preparing</span>
+            </div>
+            <div className="progress-line" />
+            <div className="progress-item">
+              <div className="progress-circle">3</div>
+              <span>On the way</span>
+            </div>
+            <div className="progress-line" />
+            <div className="progress-item">
+              <div className="progress-circle">4</div>
+              <span>Delivered</span>
+            </div>
+          </div>
+
+          <div className="success-actions">
+            <button
+              className="view-orders-btn"
+              onClick={() => navigate("/orders")}
+            >
+              <ReceiptText size={19} />
+              View my orders
+              <ArrowRight size={18} />
+            </button>
+
+            <Link to="/" className="continue-shopping-btn">
+              <ShoppingBag size={18} />
+              Continue ordering
+            </Link>
+          </div>
+
+          <p className="success-footer-text">
+            You can track your order anytime from My Orders.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export default OrderSuccessPage;

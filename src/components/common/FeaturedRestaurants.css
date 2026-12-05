@@ -1,0 +1,171 @@
+.featured-restaurants {
+  padding: 100px 0;
+  background: #fffaf7;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.restaurant-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #f0eeee;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(31, 41, 55, 0.12);
+}
+
+.restaurant-image {
+  position: relative;
+  height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #ffe2d5,
+    #fff2eb
+  );
+
+  overflow: hidden;
+}
+
+.restaurant-image > span {
+  font-size: 90px;
+  transition: transform 0.3s ease;
+}
+
+.restaurant-card:hover .restaurant-image > span {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.restaurant-rating {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 6px 9px;
+
+  background: white;
+  color: #f59e0b;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  box-shadow: 0 8px 20px rgba(31, 41, 55, 0.1);
+}
+
+.restaurant-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+
+  padding: 6px 10px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+
+.restaurant-status.open {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+
+.restaurant-status.closed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.restaurant-content {
+  padding: 18px;
+}
+
+.restaurant-content h3 {
+  color: #1f2937;
+  font-family: "Outfit", sans-serif;
+  font-size: 19px;
+}
+
+.restaurant-cuisine {
+  margin-top: 7px;
+
+  color: #8a93a3;
+  font-size: 13px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restaurant-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 18px;
+  padding-top: 15px;
+
+  border-top: 1px solid #f1f1f1;
+}
+
+.restaurant-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #697386;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.restaurant-details svg:first-child {
+  color: #ff5a36;
+}
+
+@media (max-width: 1050px) {
+  .restaurant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-restaurants {
+    padding: 70px 0;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .restaurant-image {
+    height: 210px;
+  }
+}
+
+.restaurant-card {
+  text-decoration: none;
+}
