@@ -19,8 +19,22 @@ function LiveOrderToast() {
       userId: user.userId,
       isAdminOrPartner,
       onEvent: (event) => {
+        // Always notify OrdersPage and AdminPage to refresh data immediately
+        window.dispatchEvent(
+          new CustomEvent("quickbite:order-update", { detail: event })
+        );
+
+        // Only show "New Order Received" popup to Admin & Restaurant Partners
+        if (event.eventType === "ORDER_PLACED" && event.channel !== "admin") {
+          return;
+        }
+
         // Avoid showing duplicate toasts if Admin places their own test order
-        if (event.channel === "admin" && event.userId === user.userId && event.eventType !== "ORDER_PLACED") {
+        if (
+          event.channel === "admin" &&
+          event.userId === user.userId &&
+          event.eventType !== "ORDER_PLACED"
+        ) {
           return;
         }
 
