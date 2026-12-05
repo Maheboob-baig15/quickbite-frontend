@@ -32,7 +32,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/*"
-          target: "/var/www/quickbite_new"
+          target: "/tmp/quickbite_new"
           strip_components: 1
 
       - name: 5. Atomic swap, fix permissions & reload Nginx
@@ -44,8 +44,8 @@ jobs:
           script: |
             set -e
             sudo rm -rf /var/www/quickbite/*
-            sudo mv /var/www/quickbite_new/* /var/www/quickbite/
-            sudo rm -rf /var/www/quickbite_new
+            sudo mv /tmp/quickbite_new/* /var/www/quickbite/
+            rm -rf /tmp/quickbite_new
             sudo chmod -R a+rX /var/www/quickbite
             sudo systemctl reload nginx
             echo "Frontend deployed and live!"
