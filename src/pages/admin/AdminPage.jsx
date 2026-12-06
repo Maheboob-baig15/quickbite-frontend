@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import api from "../../services/api";
 import "./AdminPage.css";
-import AnalyticsDashboard from "../../components/admin/AnalyticsDashboard";
+import AnalyticsDashboard from "./AnalyticsDashboard";
 
 function AdminPage({ mode = "admin" }) {
   const isPartner = mode === "partner";
