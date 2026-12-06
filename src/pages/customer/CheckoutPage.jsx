@@ -109,14 +109,14 @@ function CheckoutPage() {
     loadAddresses();
   }, [user?.userId]);
 
-/* =========================
+  /* =========================
      PRICE CALCULATION
   ========================= */
   const subtotal = totalAmount;
   const deliveryFee = 0;
   const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
   const total = Math.max(0, Math.round((subtotal + deliveryFee - discountAmount) * 100) / 100);
-  
+
   const selectedAddress = addresses.find((a) => a.id === selectedAddressId);
 
   const handleApplyCoupon = async (codeOverride) => {
@@ -285,7 +285,6 @@ function CheckoutPage() {
       return;
     }
 
-    
     try {
       setPlacingOrder(true);
 
@@ -397,9 +396,6 @@ function CheckoutPage() {
       );
       setPlacingOrder(false);
     }
-
-
-
   };
 
   /* =========================
@@ -504,7 +500,6 @@ function CheckoutPage() {
               </div>
 
               <div className="payment-options">
-                
                 <button
                   type="button"
                   className={
@@ -527,9 +522,7 @@ function CheckoutPage() {
                     </div>
                   )}
                 </button>
-                
-                
-                
+
                 <button
                   type="button"
                   className={
@@ -546,23 +539,6 @@ function CheckoutPage() {
                     <strong>Cash on Delivery</strong>
                     <span>Pay when your order arrives</span>
                   </div>
-
-
-                 {paymentMethod === "razorpay" && (
-                <div className="cash-info-box" style={{ background: "#eff6ff", borderColor: "#bfdbfe" }}>
-                  <ShieldCheck size={20} color="#1d4ed8" />
-                  <div>
-                    <strong style={{ color: "#1e3a8a" }}>Razorpay Secure Checkout</strong>
-                    <p style={{ color: "#1e40af" }}>
-                      Click "Place order" to open the Razorpay popup (Test Mode: use UPI{" "}
-                      <code>success@razorpay</code> or any Test Card).
-                    </p>
-                  </div>
-                </div>
-              )}
-
-
-
                   {paymentMethod === "cash" && (
                     <div className="payment-check">
                       <Check size={14} />
@@ -926,6 +902,19 @@ function CheckoutPage() {
                 </div>
               )}
 
+              {paymentMethod === "razorpay" && (
+                <div className="cash-info-box" style={{ background: "#eff6ff", borderColor: "#bfdbfe" }}>
+                  <ShieldCheck size={20} color="#1d4ed8" />
+                  <div>
+                    <strong style={{ color: "#1e3a8a" }}>Razorpay Secure Checkout</strong>
+                    <p style={{ color: "#1e40af" }}>
+                      Click "Place order" to open the Razorpay popup (Test Mode: use Netbanking
+                      or UPI <code>success@razorpay</code>).
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {paymentMethod === "cash" && (
                 <div className="cash-info-box">
                   <Banknote size={20} />
@@ -961,8 +950,7 @@ function CheckoutPage() {
 
             <div className="summary-divider" />
 
-
-           {/* PROMO CODE BOX */}
+            {/* PROMO CODE BOX */}
             <div
               style={{
                 background: "#fff8f6",
@@ -1093,8 +1081,6 @@ function CheckoutPage() {
               )}
             </div>
 
-
-
             <div className="summary-row">
               <span>Subtotal</span>
               <strong>Rs. {subtotal}</strong>
@@ -1105,13 +1091,12 @@ function CheckoutPage() {
               <strong>FREE</strong>
             </div>
 
-           {discountAmount > 0 && (
+            {discountAmount > 0 && (
               <div className="summary-row" style={{ color: "#15803d" }}>
                 <span>Promo Discount ({appliedCoupon.code})</span>
                 <strong>- Rs. {discountAmount}</strong>
               </div>
             )}
-
 
             <div className="summary-divider" />
 
