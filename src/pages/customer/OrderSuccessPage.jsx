@@ -5,8 +5,10 @@ import {
   MapPin,
   ArrowRight,
   ReceiptText,
+  Download,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { downloadOrderInvoice } from "../../services/invoice";
 import "./OrderSuccessPage.css";
 
 function OrderSuccessPage() {
@@ -15,6 +17,21 @@ function OrderSuccessPage() {
 
   const { order, payment, address } = location.state || {};
   const orderId = order?.orderId ? `QB-${order.orderId}` : "Recent Order";
+
+  const [downloading, setDownloading] = useState(false);
+
+const handleDownload = async () => {
+  if (!order?.orderId) return;
+  try {
+    setDownloading(true);
+    await downloadOrderInvoice(order.orderId);
+  } catch (err) {
+    console.error("Failed to download invoice:", err);
+    alert("Could not download invoice right now. You can also download it from My Orders.");
+  } finally {
+    setDownloading(false);
+  }
+};
 
   return (
     <div className="order-success-page">
@@ -96,6 +113,18 @@ function OrderSuccessPage() {
             >
               <ReceiptText size={19} />
               View my orders
+              {order?.orderId && (
+           <button
+             type="button"
+             className="continue-shopping-btn"
+             onClick={handleDownload}
+             disabled={downloading}
+             style={{ cursor: "pointer" }}
+           >
+             <Download size={18} />
+             {downloading ? "Downloading..." : "Download Invoice (PDF)"}
+           </button>
+         )}
               <ArrowRight size={18} />
             </button>
 

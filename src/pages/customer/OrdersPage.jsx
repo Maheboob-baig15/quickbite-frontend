@@ -13,12 +13,14 @@ import {
   RotateCcw,
   Star,
   X,
+  Download,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import api from "../../services/api";
+import { downloadOrderInvoice } from "../../services/invoice";
 import "./OrdersPage.css";
 
 function OrdersPage() {
@@ -184,6 +186,22 @@ function OrdersPage() {
       alert(err.response?.data?.message || "Unable to cancel this order.");
     }
   };
+
+
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState(null);
+
+  const handleDownloadInvoice = async (orderId) => {
+    try {
+      setDownloadingInvoiceId(orderId);
+      await downloadOrderInvoice(orderId);
+    } catch (err) {
+      console.error("Invoice download failed:", err);
+      alert(err.response?.data?.message || "Failed to download invoice PDF.");
+    } finally {
+      setDownloadingInvoiceId(null);
+    }
+  };
+
 
   const handleReorder = async (orderId) => {
     const details = orderDetailsMap[orderId];
@@ -354,6 +372,52 @@ function OrdersPage() {
                               </button>
                             )}
                           </div>
+
+                          
+                          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadInvoice(order.orderId)}
+                              disabled={downloadingInvoiceId === order.orderId}
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                padding: "10px 14px",
+                                borderRadius: "10px",
+                                background: "#f8fafc",
+                                border: "1px solid #cbd5e1",
+                                color: "#334155",
+                                fontWeight: 700,
+                                fontSize: "13px",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <Download size={15} />
+                              {downloadingInvoiceId === order.orderId ? "Generating..." : "Invoice PDF"}
+                            </button>
+
+                            {canCancel && (
+                              <button
+                                type="button"
+                                onClick={() => handleCancelOrder(order.orderId)}
+                                style={{
+                                  padding: "10px 16px",
+                                  borderRadius: "10px",
+                                  background: "#fef2f2",
+                                  color: "#dc2626",
+                                  fontWeight: 700,
+                                  fontSize: "13px",
+                                  cursor: "pointer",
+                                }}
+                              >
+                                Cancel Order
+                              </button>
+                            )}
+                          </div>
+
+
+
                         </div>
                       </div>
                     );
@@ -496,14 +560,42 @@ function OrdersPage() {
                                   </div>
                                 </div>
 
-                                <button
-                                  type="button"
-                                  className="reorder-btn"
-                                  onClick={() => handleReorder(order.orderId)}
-                                >
-                                  <RotateCcw size={18} />
-                                  Reorder
-                                </button>
+                               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "14px" }}>
+                                  <button
+                                    type="button"
+                                    className="reorder-btn"
+                                    onClick={() => handleReorder(order.orderId)}
+                                  >
+                                    <RotateCcw size={18} />
+                                    Reorder
+                                  </button>
+
+                                  {order.status !== "CANCELLED" && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleDownloadInvoice(order.orderId)}
+                                      disabled={downloadingInvoiceId === order.orderId}
+                                      style={{
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        gap: "8px",
+                                        padding: "12px 18px",
+                                        borderRadius: "12px",
+                                        background: "#ffffff",
+                                        border: "1px solid #cbd5e1",
+                                        color: "#202b3b",
+                                        fontWeight: 700,
+                                        fontSize: "14px",
+                                        cursor: "pointer",
+                                      }}
+                                    >
+                                      <Download size={17} />
+                                      {downloadingInvoiceId === order.orderId
+                                        ? "Generating PDF..."
+                                        : "Download Invoice (PDF)"}
+                                    </button>
+                                  )}
+                                </div>
                               </>
                             )}
                           </div>
