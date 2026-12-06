@@ -1,3 +1,4 @@
+import AiConciergeWidget from "./components/common/AiConciergeWidget";
 import VerifyOtpPage from "./pages/auth/VerifyOtpPage";
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 
@@ -118,6 +119,7 @@ function App() {
           />
 
     </Routes>
+    <AiConciergeWidget />
     </>
   );
 }
