@@ -346,79 +346,55 @@ function OrdersPage() {
 
                         
 
-                        <div className="active-order-footer">
-                          <div>
-                            <span>Total</span>
-                            <strong className="order-total">
-                              Rs. {order.totalAmount}
-                            </strong>
-                          </div>
+                       <div className="active-order-footer">
+                        <div>
+                          <span>Total</span>
+                          <strong>Rs. {order.totalAmount}</strong>
+                        </div>
 
-                          <div style={{ alignItems: "flex-end", justifyContent: "center" }}>
-                            {canCancel && (
-                              <button
-                                type="button"
-                                onClick={() => handleCancelOrder(order.orderId)}
-                                style={{
-                                  padding: "10px 16px",
-                                  borderRadius: "10px",
-                                  background: "#fef2f2",
-                                  color: "#dc2626",
-                                  fontWeight: 700,
-                                  fontSize: "13px",
-                                }}
-                              >
-                                Cancel Order
-                              </button>
-                            )}
-                          </div>
+                        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadInvoice(order.orderId)}
+                            disabled={downloadingInvoiceId === order.orderId}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "6px",
+                              padding: "10px 14px",
+                              borderRadius: "10px",
+                              background: "#f8fafc",
+                              border: "1px solid #cbd5e1",
+                              color: "#334155",
+                              fontWeight: 700,
+                              fontSize: "13px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <Download size={15} />
+                            {downloadingInvoiceId === order.orderId ? "Generating..." : "Invoice PDF"}
+                          </button>
 
-                          
-                          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                          {canCancel && (
                             <button
                               type="button"
-                              onClick={() => handleDownloadInvoice(order.orderId)}
-                              disabled={downloadingInvoiceId === order.orderId}
+                              onClick={() => handleCancelOrder(order.orderId)}
                               style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "6px",
-                                padding: "10px 14px",
+                                padding: "10px 16px",
                                 borderRadius: "10px",
-                                background: "#f8fafc",
-                                border: "1px solid #cbd5e1",
-                                color: "#334155",
+                                background: "#fef2f2",
+                                color: "#dc2626",
                                 fontWeight: 700,
                                 fontSize: "13px",
                                 cursor: "pointer",
                               }}
                             >
-                              <Download size={15} />
-                              {downloadingInvoiceId === order.orderId ? "Generating..." : "Invoice PDF"}
+                              Cancel Order
                             </button>
-
-                            {canCancel && (
-                              <button
-                                type="button"
-                                onClick={() => handleCancelOrder(order.orderId)}
-                                style={{
-                                  padding: "10px 16px",
-                                  borderRadius: "10px",
-                                  background: "#fef2f2",
-                                  color: "#dc2626",
-                                  fontWeight: 700,
-                                  fontSize: "13px",
-                                  cursor: "pointer",
-                                }}
-                              >
-                                Cancel Order
-                              </button>
-                            )}
-                          </div>
-
-
-
+                          )}
                         </div>
+                      </div>
+                     
                       </div>
                     );
                   })}

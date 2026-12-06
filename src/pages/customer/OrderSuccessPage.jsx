@@ -107,32 +107,34 @@ const handleDownload = async () => {
             </div>
           </div>
 
-          <div className="success-actions">
-            <button
-              className="view-orders-btn"
-              onClick={() => navigate("/orders")}
-            >
-              <ReceiptText size={19} />
+          <div className="success-actions" style={{ flexWrap: "wrap" }}>
+            <Link to="/orders" className="view-orders-btn">
+              <ReceiptText size={18} />
               View my orders
-              {order?.orderId && (
-           <button
-             type="button"
-             className="continue-shopping-btn"
-             onClick={handleDownload}
-             disabled={downloading}
-             style={{ cursor: "pointer" }}
-           >
-             <Download size={18} />
-             {downloading ? "Downloading..." : "Download Invoice (PDF)"}
-           </button>
-         )}
               <ArrowRight size={18} />
-            </button>
+            </Link>
 
-            <Link to="/" className="continue-shopping-btn">
+            {order?.orderId && (
+              <button
+                type="button"
+                className="continue-shopping-btn"
+                onClick={handleDownload}
+                disabled={downloading}
+                style={{ cursor: "pointer" }}
+              >
+                <Download size={18} />
+                {downloading ? "Downloading..." : "Download Invoice (PDF)"}
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="continue-shopping-btn"
+              onClick={() => navigate("/")}
+            >
               <ShoppingBag size={18} />
               Continue ordering
-            </Link>
+            </button>
           </div>
 
           <p className="success-footer-text">

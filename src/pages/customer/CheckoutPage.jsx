@@ -487,7 +487,7 @@ function CheckoutPage() {
               )}
             </section>
 
-            {/* PAYMENT METHOD */}
+           {/* PAYMENT METHOD */}
             <section className="checkout-section">
               <div className="section-title">
                 <div className="section-icon">
@@ -509,12 +509,15 @@ function CheckoutPage() {
                   }
                   onClick={() => changePaymentMethod("razorpay")}
                 >
-                  <div className="payment-icon upi-icon" style={{ background: "#072654", color: "#fff" }}>
+                  <div
+                    className="payment-icon upi-icon"
+                    style={{ background: "#072654", color: "#ffffff", fontWeight: 800 }}
+                  >
                     RZP
                   </div>
                   <div className="payment-content">
                     <strong>Pay Online (Razorpay)</strong>
-                    <span>UPI, Cards, NetBanking & Wallets (Test Mode)</span>
+                    <span>UPI, Cards, NetBanking & Wallets</span>
                   </div>
                   {paymentMethod === "razorpay" && (
                     <div className="payment-check">
@@ -545,372 +548,51 @@ function CheckoutPage() {
                     </div>
                   )}
                 </button>
-
-                <button
-                  type="button"
-                  className={
-                    paymentMethod === "upi"
-                      ? "payment-option active"
-                      : "payment-option"
-                  }
-                  onClick={() => changePaymentMethod("upi")}
-                >
-                  <div className="payment-icon upi-icon">UPI</div>
-                  <div className="payment-content">
-                    <strong>UPI</strong>
-                    <span>Google Pay, PhonePe & more</span>
-                  </div>
-                  {paymentMethod === "upi" && (
-                    <div className="payment-check">
-                      <Check size={14} />
-                    </div>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className={
-                    paymentMethod === "card"
-                      ? "payment-option active"
-                      : "payment-option"
-                  }
-                  onClick={() => changePaymentMethod("card")}
-                >
-                  <div className="payment-icon card-icon">
-                    <CreditCard size={23} />
-                  </div>
-                  <div className="payment-content">
-                    <strong>Credit / Debit Card</strong>
-                    <span>Visa, Mastercard & more</span>
-                  </div>
-                  {paymentMethod === "card" && (
-                    <div className="payment-check">
-                      <Check size={14} />
-                    </div>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className={
-                    paymentMethod === "netbanking"
-                      ? "payment-option active"
-                      : "payment-option"
-                  }
-                  onClick={() => changePaymentMethod("netbanking")}
-                >
-                  <div className="payment-icon banking-icon">
-                    <Building2 size={23} />
-                  </div>
-                  <div className="payment-content">
-                    <strong>Net Banking</strong>
-                    <span>Pay directly from your bank</span>
-                  </div>
-                  {paymentMethod === "netbanking" && (
-                    <div className="payment-check">
-                      <Check size={14} />
-                    </div>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className={
-                    paymentMethod === "wallet"
-                      ? "payment-option active"
-                      : "payment-option"
-                  }
-                  onClick={() => changePaymentMethod("wallet")}
-                >
-                  <div className="payment-icon wallet-icon">
-                    <Wallet size={23} />
-                  </div>
-                  <div className="payment-content">
-                    <strong>Wallets</strong>
-                    <span>Paytm, MobiKwik & more</span>
-                  </div>
-                  {paymentMethod === "wallet" && (
-                    <div className="payment-check">
-                      <Check size={14} />
-                    </div>
-                  )}
-                </button>
               </div>
 
-              {paymentMethod === "upi" && (
-                <div className="upi-payment-box">
-                  <div className="upi-payment-heading">
-                    <div className="upi-heading-icon">
-                      <Smartphone size={20} />
-                    </div>
+              {paymentMethod === "razorpay" && (
+                <div
+                  className="cash-info-box"
+                  style={{
+                    background: "#f8fafc",
+                    borderColor: "#e2e8f0",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                    gap: "10px",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <ShieldCheck size={20} color="#15803d" />
                     <div>
-                      <h3>UPI Payment</h3>
-                      <p>Choose your preferred UPI option.</p>
+                      <strong style={{ color: "#202b3b" }}>
+                        100% Secure Online Payment via Razorpay
+                      </strong>
+                      <p style={{ color: "#64748b", margin: "2px 0 0" }}>
+                        You will be redirected to Razorpay's secure checkout popup to pay via UPI,
+                        Cards, NetBanking, or Wallets.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="upi-apps">
-                    <button
-                      type="button"
-                      className={upiApp === "gpay" ? "upi-app active" : "upi-app"}
-                      onClick={() => {
-                        setUpiApp("gpay");
-                        setUpiId("");
-                        setPaymentError("");
-                      }}
-                    >
-                      <div className="gpay-logo">G</div>
-                      <span>Google Pay</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className={upiApp === "phonepe" ? "upi-app active" : "upi-app"}
-                      onClick={() => {
-                        setUpiApp("phonepe");
-                        setUpiId("");
-                        setPaymentError("");
-                      }}
-                    >
-                      <div className="phonepe-logo">Pe</div>
-                      <span>PhonePe</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className={upiApp === "paytm" ? "upi-app active" : "upi-app"}
-                      onClick={() => {
-                        setUpiApp("paytm");
-                        setUpiId("");
-                        setPaymentError("");
-                      }}
-                    >
-                      <div className="paytm-logo">paytm</div>
-                      <span>Paytm</span>
-                    </button>
-                  </div>
-
-                  <div className="upi-or">
-                    <span />
-                    <strong>OR</strong>
-                    <span />
-                  </div>
-
-                  <div className="upi-id-group">
-                    <label htmlFor="upiId">Enter UPI ID</label>
-                    <input
-                      id="upiId"
-                      type="text"
-                      placeholder="example@upi"
-                      value={upiId}
-                      onChange={(e) => {
-                        setUpiId(e.target.value);
-                        setUpiApp("");
-                        setPaymentError("");
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {paymentMethod === "card" && (
-                <div className="card-payment-box">
-                  <div className="payment-detail-heading">
-                    <div className="detail-heading-icon">
-                      <CreditCard size={19} />
-                    </div>
-                    <div>
-                      <h3>Card payment</h3>
-                      <p>Enter your card details to continue.</p>
-                    </div>
-                  </div>
-
-                  <div className="card-field">
-                    <label htmlFor="cardNumber">Card number</label>
-                    <div className="input-with-icon">
-                      <CreditCard size={18} />
-                      <input
-                        id="cardNumber"
-                        type="text"
-                        inputMode="numeric"
-                        maxLength="19"
-                        placeholder="1234 5678 9012 3456"
-                        value={cardNumber}
-                        onChange={(e) => {
-                          handleCardNumberChange(e);
-                          setPaymentError("");
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="card-fields-row">
-                    <div className="card-field">
-                      <label htmlFor="expiry">Expiry date</label>
-                      <input
-                        id="expiry"
-                        type="text"
-                        inputMode="numeric"
-                        placeholder="MM/YY"
-                        maxLength="5"
-                        value={expiryDate}
-                        onChange={(e) => {
-                          handleExpiryChange(e);
-                          setPaymentError("");
-                        }}
-                      />
-                    </div>
-
-                    <div className="card-field">
-                      <label htmlFor="cvv">CVV</label>
-                      <input
-                        id="cvv"
-                        type="password"
-                        inputMode="numeric"
-                        placeholder="***"
-                        maxLength="3"
-                        value={cvv}
-                        onChange={(e) => {
-                          handleCvvChange(e);
-                          setPaymentError("");
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="card-field">
-                    <label htmlFor="cardName">Card holder name</label>
-                    <input
-                      id="cardName"
-                      type="text"
-                      placeholder="Enter name as on card"
-                      value={cardHolderName}
-                      onChange={(e) => {
-                        setCardHolderName(e.target.value);
-                        setPaymentError("");
-                      }}
-                    />
-                  </div>
-
-                  <div className="card-security-note">
-                    <ShieldCheck size={16} />
-                    <span>Your card details are encrypted and securely processed.</span>
-                  </div>
-                </div>
-              )}
-
-              {paymentMethod === "netbanking" && (
-                <div className="netbanking-box">
-                  <div className="payment-detail-heading">
-                    <div className="detail-heading-icon">
-                      <Building2 size={19} />
-                    </div>
-                    <div>
-                      <h3>Net banking</h3>
-                      <p>Select your bank to continue.</p>
-                    </div>
-                  </div>
-
-                  <div className="bank-select-group">
-                    <label htmlFor="bank">Select your bank</label>
-                    <select
-                      id="bank"
-                      value={selectedBank}
-                      onChange={(e) => {
-                        setSelectedBank(e.target.value);
-                        setPaymentError("");
-                      }}
-                    >
-                      <option value="">Choose your bank</option>
-                      <option value="SBI">State Bank of India</option>
-                      <option value="HDFC">HDFC Bank</option>
-                      <option value="ICICI">ICICI Bank</option>
-                      <option value="Axis">Axis Bank</option>
-                      <option value="Kotak">Kotak Mahindra Bank</option>
-                    </select>
-                  </div>
-
-                  <div className="popular-banks">
-                    <p>Popular banks</p>
-                    <div className="bank-buttons">
-                      {["SBI", "HDFC", "ICICI", "Axis"].map((bank) => (
-                        <button
-                          type="button"
-                          key={bank}
-                          className={
-                            selectedBank === bank
-                              ? "bank-button active"
-                              : "bank-button"
-                          }
-                          onClick={() => {
-                            setSelectedBank(bank);
-                            setPaymentError("");
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    {["Google Pay", "PhonePe", "Paytm UPI", "Visa / Mastercard", "NetBanking"].map(
+                      (badge) => (
+                        <span
+                          key={badge}
+                          style={{
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            padding: "4px 10px",
+                            borderRadius: "999px",
+                            background: "#ffffff",
+                            border: "1px solid #cbd5e1",
+                            color: "#334155",
                           }}
                         >
-                          {bank}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {paymentMethod === "wallet" && (
-                <div className="wallet-payment-box">
-                  <div className="payment-detail-heading">
-                    <div className="detail-heading-icon">
-                      <Wallet size={19} />
-                    </div>
-                    <div>
-                      <h3>Wallet payment</h3>
-                      <p>Choose your preferred wallet.</p>
-                    </div>
-                  </div>
-
-                  <div className="wallet-options">
-                    {[
-                      { id: "paytm", name: "Paytm", desc: "Pay using Paytm wallet", logo: "paytm", cls: "paytm-wallet" },
-                      { id: "mobikwik", name: "MobiKwik", desc: "Pay using MobiKwik", logo: "M", cls: "mobikwik-wallet" },
-                      { id: "amazon", name: "Amazon Pay", desc: "Pay using Amazon Pay", logo: "a", cls: "amazon-wallet" },
-                    ].map((w) => (
-                      <button
-                        type="button"
-                        key={w.id}
-                        className={
-                          selectedWallet === w.id
-                            ? "wallet-option active"
-                            : "wallet-option"
-                        }
-                        onClick={() => {
-                          setSelectedWallet(w.id);
-                          setPaymentError("");
-                        }}
-                      >
-                        <div className={`wallet-logo ${w.cls}`}>{w.logo}</div>
-                        <div>
-                          <strong>{w.name}</strong>
-                          <span>{w.desc}</span>
-                        </div>
-                        {selectedWallet === w.id && (
-                          <div className="wallet-check">
-                            <Check size={13} />
-                          </div>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {paymentMethod === "razorpay" && (
-                <div className="cash-info-box" style={{ background: "#eff6ff", borderColor: "#bfdbfe" }}>
-                  <ShieldCheck size={20} color="#1d4ed8" />
-                  <div>
-                    <strong style={{ color: "#1e3a8a" }}>Razorpay Secure Checkout</strong>
-                    <p style={{ color: "#1e40af" }}>
-                      Click "Place order" to open the Razorpay popup (Test Mode: use Netbanking
-                      or UPI <code>success@razorpay</code>).
-                    </p>
+                          {badge}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               )}
@@ -927,6 +609,8 @@ function CheckoutPage() {
 
               {paymentError && <p className="payment-error">{paymentError}</p>}
             </section>
+
+
           </div>
 
           {/* ORDER SUMMARY */}
