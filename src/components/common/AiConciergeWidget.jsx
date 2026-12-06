@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Sparkles, X, Send, Plus, Check, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import api from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import "./AiConciergeWidget.css";
 
@@ -16,7 +17,8 @@ function AiConciergeWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [addedIds, setAddedIds] = useState({});
+  const [addingId, setAddingId] = useState(null);
+  const [cartNotice, setCartNotice] = useState("");
   const [messages, setMessages] = useState([
     {
       role: "assistant",
@@ -26,7 +28,8 @@ function AiConciergeWidget() {
     },
   ]);
 
-  const { addToCart } = useCart();
+  const { user } = useAuth();
+  const { cartItems, fetchCart } = useCart();
   const navigate = useNavigate();
   const messagesEndRef = useRef(null);
 
@@ -41,6 +44,7 @@ function AiConciergeWidget() {
     if (!query || loading) return;
 
     setInput("");
+    setCartNotice("");
     setMessages((prev) => [...prev, { role: "user", text: query }]);
 
     try {
@@ -71,11 +75,35 @@ function AiConciergeWidget() {
   };
 
   const handleAdd = async (item) => {
-    await addToCart({ id: item.id });
-    setAddedIds((prev) => ({ ...prev, [item.id]: true }));
-    setTimeout(() => {
-      setAddedIds((prev) => ({ ...prev, [item.id]: false }));
-    }, 1800);
+    setCartNotice("");
+
+    if (!user?.userId) {
+      setOpen(false);
+      navigate("/login");
+      return;
+    }
+
+    try {
+      setAddingId(item.id);
+      await api.post("/cart", {
+        userId: user.userId,
+        foodId: item.id,
+        quantity: 1,
+      });
+      await fetchCart();
+    } catch (err) {
+      console.error("AI Add to Cart failed:", err);
+      const status = err.response?.status;
+      if (status === 401 || status === 403) {
+        setCartNotice("Your session expired. Please log in again to add items.");
+      } else {
+        setCartNotice(
+          err.response?.data?.message || "Could not add item to cart. Please try again."
+        );
+      }
+    } finally {
+      setAddingId(null);
+    }
   };
 
   if (!open) {
@@ -114,6 +142,21 @@ function AiConciergeWidget() {
         </button>
       </div>
 
+      {cartNotice && (
+        <div
+          style={{
+            padding: "8px 14px",
+            background: "#fef2f2",
+            color: "#dc2626",
+            fontSize: "12px",
+            fontWeight: 600,
+            borderBottom: "1px solid #fecaca",
+          }}
+        >
+          {cartNotice}
+        </div>
+      )}
+
       <div className="ai-messages">
         {messages.map((msg, idx) => (
           <div key={idx} className={`ai-msg ${msg.role}`}>
@@ -137,7 +180,12 @@ function AiConciergeWidget() {
             {msg.recommendations && msg.recommendations.length > 0 && (
               <div className="ai-recs">
                 {msg.recommendations.map((item) => {
-                  const isAdded = !!addedIds[item.id];
+                  const cartEntry = cartItems.find(
+                    (c) => Number(c.foodId || c.id) === Number(item.id)
+                  );
+                  const isAdded = Boolean(cartEntry);
+                  const isAdding = addingId === item.id;
+
                   return (
                     <div key={item.id} className="ai-rec-card">
                       {item.imageUrl ? (
@@ -180,7 +228,7 @@ function AiConciergeWidget() {
                               className="ai-view-btn"
                               onClick={() => {
                                 setOpen(false);
-                                navigate(`/restaurant/${item.restaurantId}`);
+                                navigate(`/restaurants/${item.restaurantId}`);
                               }}
                             >
                               Menu
@@ -189,9 +237,14 @@ function AiConciergeWidget() {
                               type="button"
                               className={`ai-add-btn ${isAdded ? "added" : ""}`}
                               onClick={() => handleAdd(item)}
+                              disabled={isAdding}
                             >
                               {isAdded ? <Check size={13} /> : <Plus size={13} />}
-                              {isAdded ? "Added" : "Add"}
+                              {isAdding
+                                ? "Adding..."
+                                : isAdded
+                                ? `Added (${cartEntry.quantity})`
+                                : "Add"}
                             </button>
                           </div>
                         </div>
