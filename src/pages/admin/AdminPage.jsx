@@ -6,9 +6,11 @@ import {
   Trash2,
   RefreshCw,
   Tag,
+  BarChart3,
 } from "lucide-react";
 import api from "../../services/api";
 import "./AdminPage.css";
+import AnalyticsDashboard from "../../components/admin/AnalyticsDashboard";
 
 function AdminPage({ mode = "admin" }) {
   const isPartner = mode === "partner";
@@ -364,6 +366,17 @@ const loadRestaurants = async () => {
               className={`admin-tab ${activeTab === "orders" ? "active" : ""}`}
               onClick={() => setActiveTab("orders")}
             >
+
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === "analytics" ? "active" : ""}`}
+              onClick={() => setActiveTab("analytics")}
+            >
+              <BarChart3 size={17} />
+              Analytics
+            </button>
+
+
               <Package size={17} />
               Orders ({orders.length})
             </button>
@@ -401,6 +414,13 @@ const loadRestaurants = async () => {
 
         {message.text && (
           <div className={`admin-msg ${message.type}`}>{message.text}</div>
+        )}
+
+
+
+
+        {activeTab === "analytics" && (
+          <AnalyticsDashboard isPartner={isPartner} />
         )}
 
         {/* =========================
