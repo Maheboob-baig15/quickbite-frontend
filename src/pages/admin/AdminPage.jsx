@@ -363,12 +363,6 @@ const loadRestaurants = async () => {
           <div className="admin-tabs">
             <button
               type="button"
-              className={`admin-tab ${activeTab === "orders" ? "active" : ""}`}
-              onClick={() => setActiveTab("orders")}
-            >
-
-            <button
-              type="button"
               className={`admin-tab ${activeTab === "analytics" ? "active" : ""}`}
               onClick={() => setActiveTab("analytics")}
             >
@@ -376,10 +370,15 @@ const loadRestaurants = async () => {
               Analytics
             </button>
 
-
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === "orders" ? "active" : ""}`}
+              onClick={() => setActiveTab("orders")}
+            >
               <Package size={17} />
               Orders ({orders.length})
             </button>
+
             <button
               type="button"
               className={`admin-tab ${activeTab === "restaurants" ? "active" : ""}`}
@@ -388,6 +387,7 @@ const loadRestaurants = async () => {
               <Store size={17} />
               Restaurants ({restaurants.length})
             </button>
+
             <button
               type="button"
               className={`admin-tab ${activeTab === "foods" ? "active" : ""}`}
@@ -407,8 +407,6 @@ const loadRestaurants = async () => {
                 Coupons ({coupons.length})
               </button>
             )}
-
-
           </div>
         </div>
 
