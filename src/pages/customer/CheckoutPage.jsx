@@ -49,7 +49,7 @@ function CheckoutPage() {
   /* =========================
      PAYMENT STATE
   ========================= */
-  const [paymentMethod, setPaymentMethod] = useState("upi");
+  const [paymentMethod, setPaymentMethod] = useState("razorpay");
   const [upiApp, setUpiApp] = useState("");
   const [upiId, setUpiId] = useState("");
   const [selectedBank, setSelectedBank] = useState("");
@@ -285,27 +285,101 @@ function CheckoutPage() {
       return;
     }
 
+    
     try {
       setPlacingOrder(true);
 
-      // Step 1: Create the Order in MySQL (also clears DB cart)
+      // Step 1: Create the Order in MySQL (with optional couponCode, also clears DB cart)
       const orderUrl = appliedCoupon
         ? `/orders/${user.userId}/${selectedAddressId}?couponCode=${encodeURIComponent(appliedCoupon.code)}`
         : `/orders/${user.userId}/${selectedAddressId}`;
       const orderResponse = await api.post(orderUrl);
       const createdOrder = orderResponse.data;
 
-      // Step 2: Process Payment & auto-confirm the order
+      // Branch A: Razorpay Online Payment Flow
+      if (paymentMethod === "razorpay") {
+        if (!window.Razorpay) {
+          throw new Error("Razorpay SDK failed to load. Please refresh and try again.");
+        }
+
+        // Step 2A: Ask Spring Boot to create a Razorpay order (amount in paise)
+        const rzpOrderRes = await api.post(
+          `/payments/razorpay/create-order/${createdOrder.orderId}`
+        );
+        const { razorpayOrderId, amount, currency, keyId } = rzpOrderRes.data;
+
+        const options = {
+          key: keyId,
+          amount,
+          currency,
+          name: "QuickBite",
+          description: `Order #QB-${createdOrder.orderId}`,
+          order_id: razorpayOrderId,
+          prefill: {
+            name: selectedAddress?.name || user?.name || "",
+            email: user?.email || "",
+            contact: selectedAddress?.mobile || user?.phone || "",
+          },
+          theme: { color: "#ff5a36" },
+          handler: async function (response) {
+            try {
+              // Step 3A: Verify HMAC-SHA256 signature on Spring Boot
+              const verifyRes = await api.post("/payments/razorpay/verify", {
+                orderId: createdOrder.orderId,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              });
+
+              await fetchCart();
+              navigate("/order-success", {
+                replace: true,
+                state: {
+                  order: { ...createdOrder, status: "CONFIRMED" },
+                  payment: verifyRes.data,
+                  address: selectedAddress,
+                },
+              });
+            } catch (verifyErr) {
+              console.error("Razorpay verification failed:", verifyErr);
+              setPaymentError(
+                verifyErr.response?.data?.message ||
+                  "Payment verification failed. Please check My Orders."
+              );
+              setPlacingOrder(false);
+            }
+          },
+          modal: {
+            ondismiss: async function () {
+              await fetchCart();
+              setPlacingOrder(false);
+              navigate("/orders");
+            },
+          },
+        };
+
+        const rzp = new window.Razorpay(options);
+        rzp.on("payment.failed", function (resp) {
+          console.error("Razorpay payment failed:", resp.error);
+          setPaymentError(
+            resp.error?.description || "Payment failed. Please try again."
+          );
+          setPlacingOrder(false);
+        });
+
+        rzp.open();
+        return;
+      }
+
+      // Branch B: Cash on Delivery / Direct Payment Flow
       const paymentResponse = await api.post("/payments", {
         orderId: createdOrder.orderId,
         paymentMethod: getReadablePaymentMethod(),
       });
       const createdPayment = paymentResponse.data;
 
-      // Step 3: Refresh CartContext so Navbar badge resets to 0
       await fetchCart();
 
-      // Step 4: Navigate to Order Success with real order details
       navigate("/order-success", {
         replace: true,
         state: {
@@ -317,11 +391,15 @@ function CheckoutPage() {
     } catch (err) {
       console.error("Order placement failed:", err);
       setPaymentError(
-        err.response?.data?.message || "Unable to place order. Please try again."
+        err.response?.data?.message ||
+          err.message ||
+          "Unable to place order. Please try again."
       );
-    } finally {
       setPlacingOrder(false);
     }
+
+
+
   };
 
   /* =========================
@@ -426,6 +504,32 @@ function CheckoutPage() {
               </div>
 
               <div className="payment-options">
+                
+                <button
+                  type="button"
+                  className={
+                    paymentMethod === "razorpay"
+                      ? "payment-option active"
+                      : "payment-option"
+                  }
+                  onClick={() => changePaymentMethod("razorpay")}
+                >
+                  <div className="payment-icon upi-icon" style={{ background: "#072654", color: "#fff" }}>
+                    RZP
+                  </div>
+                  <div className="payment-content">
+                    <strong>Pay Online (Razorpay)</strong>
+                    <span>UPI, Cards, NetBanking & Wallets (Test Mode)</span>
+                  </div>
+                  {paymentMethod === "razorpay" && (
+                    <div className="payment-check">
+                      <Check size={14} />
+                    </div>
+                  )}
+                </button>
+                
+                
+                
                 <button
                   type="button"
                   className={
@@ -442,6 +546,23 @@ function CheckoutPage() {
                     <strong>Cash on Delivery</strong>
                     <span>Pay when your order arrives</span>
                   </div>
+
+
+                 {paymentMethod === "razorpay" && (
+                <div className="cash-info-box" style={{ background: "#eff6ff", borderColor: "#bfdbfe" }}>
+                  <ShieldCheck size={20} color="#1d4ed8" />
+                  <div>
+                    <strong style={{ color: "#1e3a8a" }}>Razorpay Secure Checkout</strong>
+                    <p style={{ color: "#1e40af" }}>
+                      Click "Place order" to open the Razorpay popup (Test Mode: use UPI{" "}
+                      <code>success@razorpay</code> or any Test Card).
+                    </p>
+                  </div>
+                </div>
+              )}
+
+
+
                   {paymentMethod === "cash" && (
                     <div className="payment-check">
                       <Check size={14} />
